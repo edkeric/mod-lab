@@ -14,7 +14,7 @@
  *   identical on every load and buffer contents can be asserted in tests.
  */
 
-import { seconds, type Seconds } from '@/core';
+import { createRandom, seconds, type Seconds } from '@/core';
 
 /**
  * Smallest gain used as an exponential ramp target.
@@ -124,24 +124,6 @@ export function scheduleRelease(
   cancelAndHold(param, when);
   param.exponentialRampToValueAtTime(MIN_GAIN, when + releaseTime);
   return seconds(when + releaseTime);
-}
-
-/**
- * A small, fast, seeded PRNG (mulberry32).
- *
- * Deterministic by design: reverb impulse responses and noise buffers are
- * generated from it, so a saved project sounds byte-identical when reopened, and
- * a test can assert on generated samples.
- */
-export function createRandom(seed: number): () => number {
-  let state = seed >>> 0;
-  return () => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let t = state;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
 }
 
 /** Generates a buffer of white noise, in [-1, 1]. */
