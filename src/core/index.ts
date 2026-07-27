@@ -14,6 +14,7 @@ export * from './units';
 export * from './clock';
 export * from './events';
 export { EventBus, type EventMap, type ErrorReporter, type Listener, type Unsubscribe } from './EventBus';
+export { Registry, type Registrable, type RegisterOptions } from './Registry';
 export {
   Transport,
   type BarBeatTick,
