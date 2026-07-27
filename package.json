@@ -1,0 +1,23 @@
+{
+  "name": "modulab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ModuLab — a modular synthesizer and step sequencer engine built on the Web Audio API",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "typescript": "^5.6.3",
+    "vite": "^6.4.3",
+    "vitest": "^3.2.7"
+  }
+}
