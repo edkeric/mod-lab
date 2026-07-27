@@ -1,0 +1,361 @@
+/*
+ * ModuLab styles.
+ *
+ * A single stylesheet with custom properties for the palette, because the UI is small
+ * enough that a build step for CSS would cost more than it saves. Colours are defined
+ * once at the top so the theme is a handful of edits rather than a search-and-replace.
+ */
+
+:root {
+  --bg: #14161a;
+  --surface: #1c2027;
+  --surface-raised: #242932;
+  --border: #323947;
+  --text: #e6e9ef;
+  --text-dim: #99a1b3;
+  --accent: #5cc8a8;
+  --accent-dim: #2f6d5c;
+  --active: #e8b04b;
+  --danger: #e86a5c;
+
+  --radius: 6px;
+  --gap: 10px;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ---------------------------------------------------------------- transport */
+
+.transport {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap);
+  padding: 12px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  margin: 0 12px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.readout {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 15px;
+  min-width: 4.5em;
+  padding: 4px 10px;
+  text-align: center;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.status {
+  min-width: 12em;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.status.error {
+  color: var(--danger);
+}
+
+/* ----------------------------------------------------------------- controls */
+
+button {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+button:hover {
+  background: #2c323d;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+button.primary {
+  min-width: 6.5em;
+  border-color: var(--accent-dim);
+}
+
+button.active {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+}
+
+.toggle {
+  width: 2.2em;
+  padding: 6px 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.toggle.active {
+  background: var(--active);
+  border-color: var(--active);
+  color: #201a08;
+}
+
+.field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+}
+
+input.tempo {
+  width: 5em;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 5px 8px;
+}
+
+.param-slider {
+  width: 130px;
+  accent-color: var(--accent);
+}
+
+.param-slider.narrow {
+  width: 80px;
+}
+
+/* ------------------------------------------------------------------- tracks */
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+}
+
+.empty {
+  margin: 0;
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+.track {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+
+.track-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap);
+  margin-bottom: 10px;
+}
+
+.track-name {
+  margin: 0;
+  font-size: 14px;
+  min-width: 7em;
+}
+
+/* --------------------------------------------------------------- step grids */
+
+.grids {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.grid {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.grid.disabled {
+  opacity: 0.45;
+}
+
+.grid-label {
+  width: 8em;
+  font-size: 12px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.grid-enable {
+  width: 3em;
+  padding: 3px 0;
+  font-size: 11px;
+  text-align: center;
+}
+
+.grid-cells {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+
+.cell {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 3px;
+  background: var(--surface-raised);
+}
+
+/* Marks the first step of each beat, so a 16-step bar is readable at a glance. */
+.cell.downbeat {
+  border-color: #4a5464;
+}
+
+.cell.on {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.cell.playing {
+  outline: 2px solid var(--active);
+  outline-offset: -2px;
+}
+
+/* ------------------------------------------------------------ module panels */
+
+.sound {
+  margin-top: 12px;
+}
+
+.sound summary {
+  cursor: pointer;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+}
+
+.panels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+  margin-top: 10px;
+}
+
+.panel {
+  position: relative;
+  flex: 1 1 280px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+}
+
+.panel-title {
+  margin: 0 0 8px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.panel-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.param {
+  display: grid;
+  grid-template-columns: 7.5em 1fr 4.5em;
+  align-items: center;
+  gap: 8px;
+}
+
+.param-name {
+  font-size: 12px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.param-slider,
+.param-select {
+  width: 100%;
+}
+
+.param-select {
+  font: inherit;
+  font-size: 12px;
+  color: var(--text);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 3px 6px;
+}
+
+.param-value {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11px;
+  color: var(--text);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.panel .remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 1.8em;
+  padding: 2px 0;
+  font-size: 12px;
+  line-height: 1;
+  text-align: center;
+  color: var(--text-dim);
+}
+
+.panel .remove:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+}
